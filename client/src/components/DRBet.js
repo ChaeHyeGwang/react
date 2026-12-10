@@ -1665,6 +1665,7 @@ function DRBet() {
         setSiteAccountInfo({
           identityName: currentIdentity.name,
           siteName: siteInfo.site_name,
+          domain: siteInfo.domain || '',
           account_id: siteInfo.account_id || '',
           password: siteInfo.password || '',
           exchange_password: siteInfo.exchange_password || '',
@@ -9624,6 +9625,13 @@ function DRBet() {
                 <label className="block text-sm font-bold text-gray-700 dark:text-white mb-1">사이트</label>
                 <div className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md px-3 py-2 bg-gray-50 dark:bg-gray-700">
                   {siteAccountInfo.siteName}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-gray-700 dark:text-white mb-1">도메인</label>
+                <div className="w-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md px-3 py-2 bg-gray-50 dark:bg-gray-700 break-all">
+                  {siteAccountInfo.domain || '(없음)'}
                 </div>
               </div>
               

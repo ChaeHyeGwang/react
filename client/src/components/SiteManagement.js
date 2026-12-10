@@ -2290,7 +2290,7 @@ const SiteManagement = () => {
 
     try {
       // 날짜 자동 추가 (승인유무만)
-      let valueToSave = editingValue;
+      let valueToSave = field === 'site_name' ? editingValue.replace(/\s+/g, '') : editingValue;
       if (field === 'status') {
         const now = new Date();
         const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -3175,12 +3175,14 @@ const SiteManagement = () => {
                                 setEditingValue(newValue);
                                 // 자동완성 필터링
                                 if (newValue.trim().length > 0) {
-                                  const filtered = allSiteNames.filter(name =>
-                                    name.toLowerCase().includes(newValue.toLowerCase())
-                                  );
+                                  const normalizedValue = newValue.replace(/\s+/g, '').toLowerCase();
+                                  const filtered = [...new Map(allSiteNames
+                                    .filter(name => name.replace(/\s+/g, '').toLowerCase().includes(normalizedValue))
+                                    .map(name => [name.replace(/\s+/g, '').toLowerCase(), name])).values()];
                                   setSiteNameSuggestions(filtered.slice(0, 10));
                                   setShowSuggestions(filtered.length > 0);
-                                  setSiteNameHighlightIndex(0);
+                                  const exactIndex = filtered.findIndex(name => name.replace(/\s+/g, '').toLowerCase() === normalizedValue);
+                                  setSiteNameHighlightIndex(exactIndex);
                                 } else {
                                   setSiteNameSuggestions([]);
                                   setShowSuggestions(false);
@@ -3193,7 +3195,7 @@ const SiteManagement = () => {
                                 }, 200);
                               }}
                               onKeyDown={(e) => {
-                                if (showSuggestions && siteNameSuggestions.length > 0) {
+                                if (showSuggestions && siteNameSuggestions.length > 0 && siteNameHighlightIndex >= 0) {
                                   if (e.key === 'ArrowDown') {
                                     e.preventDefault();
                                     setSiteNameHighlightIndex(i => Math.min(i + 1, siteNameSuggestions.length - 1));
